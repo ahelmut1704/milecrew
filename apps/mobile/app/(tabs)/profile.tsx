@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,6 +27,8 @@ export default function Profile() {
   const [country, setCountry] = useState(profile.residenceCountry ?? '');
   const [name, setName] = useState(profile.displayName);
   const [confirm, setConfirm] = useState('');
+  // Keep editable fields in sync once the profile arrives from the server
+  useEffect(() => { setName(profile.displayName); setCountry(profile.residenceCountry ?? ''); }, [profile.displayName, profile.residenceCountry]);
   if (!signedIn) return <SafeAreaView style={{ flex: 1, backgroundColor: th.bg }}><View style={s.screen}><Display size={44}>{t('tab.profile')}</Display><Button label={t('auth.emailTitle')} onPress={() => router.push('/signin')} /></View></SafeAreaView>;
   const input = { borderWidth: 2, borderColor: th.ink, borderRadius: 10, minHeight: 48, paddingHorizontal: 12, color: th.ink, fontSize: 17 } as const;
   return (

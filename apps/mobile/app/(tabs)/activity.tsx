@@ -55,7 +55,7 @@ export default function Activity() {
             <Text style={{ color: th.ink, fontSize: 32, fontWeight: '900' }}>{formatDistance(a.distanceM, u, loc)}</Text>
             <Body muted>{formatInstant(a.startedAt, tz, loc)} · {formatDuration(a.movingS)}</Body>
             {a.status === 'pending_review' && <Body>{t('activity.underReview')}</Body>}
-            {a.credits.filter((c: any) => c.creditedM > 0).map((c: any, i: number) => <Body key={i} muted>→ {c.challenge}: {formatDistance(c.creditedM, u, loc)} ({t(c.status === 'approved' ? 'progress.accepted' : 'progress.pending')})</Body>)}
+            {a.credits.filter((c: any) => c.creditedM > 0 && c.status !== 'void').map((c: any, i: number) => <Body key={i} muted>→ {c.challenge}: {formatDistance(c.creditedM, u, loc)} ({t(c.status === 'approved' ? 'progress.accepted' : 'progress.pending')})</Body>)}
             {a.status === 'rejected' && a.statusReason && <Body>{a.statusReason.replace(/_/g, ' ')}</Body>}
             {a.status === 'rejected' && !a.appealStatus && appealFor !== a.id && <Button kind="ghost" label={t('activity.appeal')} onPress={() => setAppealFor(a.id)} />}
             {appealFor === a.id && (

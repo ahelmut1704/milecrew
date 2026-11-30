@@ -16,6 +16,8 @@ export const en = {
   'today.findChallenge': 'Find a challenge',
   'today.pendingNote': '{distance} pending review',
   'today.startsIn': 'Starts {when}',
+  'today.timeLeftLabel': 'Time left',
+  'today.startsInLabel': 'Starts in',
   'today.crewDone_one': '{count} of {total} in your crew has finished',
   'today.crewDone_other': '{count} of {total} in your crew have finished',
 

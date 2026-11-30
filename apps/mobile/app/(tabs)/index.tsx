@@ -81,7 +81,7 @@ export default function Today() {
               {e.pending_m > 0 && <Body muted>{t('activity.underReview')}</Body>}
             </Card>
             <Card inverse>
-              <Eyebrow color={th.dark ? '#555' : '#bbb'}>{started ? t('today.timeLeft', { time: '' }).trim() : t('today.startsIn', { when: '' }).trim()}</Eyebrow>
+              <Eyebrow color={th.dark ? '#555' : '#bbb'}>{started ? t('today.timeLeftLabel') : t('today.startsInLabel')}</Eyebrow>
               <Text style={{ color: th.inverseInk, fontSize: 44, fontWeight: '900', letterSpacing: -1 }}>{formatRemaining(until, loc)}</Text>
               <Text style={{ color: th.inverseInk, opacity: 0.85 }}>{t('today.deadline', { when: formatInstant(e.end_at, tz, loc, { withZone: true }) })}</Text>
             </Card>

@@ -18,6 +18,8 @@ export const de: Record<MessageKey, string> = {
   'today.findChallenge': 'Challenge finden',
   'today.pendingNote': '{distance} in Prüfung',
   'today.startsIn': 'Beginnt {when}',
+  'today.timeLeftLabel': 'Verbleibende Zeit',
+  'today.startsInLabel': 'Beginnt in',
   'today.crewDone_one': '{count} von {total} in deiner Crew ist fertig',
   'today.crewDone_other': '{count} von {total} in deiner Crew sind fertig',
 
