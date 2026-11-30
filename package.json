@@ -1,0 +1,34 @@
+{
+  "name": "milecrew",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "pnpm install && pnpm db:setup",
+    "db:create": "tsx scripts/db-create.mts",
+    "db:migrate": "tsx packages/server/src/db/migrate.ts",
+    "db:seed": "tsx packages/server/src/seed/seed.ts",
+    "db:reset": "tsx scripts/db-create.mts --drop && pnpm db:migrate && pnpm db:seed",
+    "db:setup": "pnpm db:create && pnpm db:migrate && pnpm db:seed",
+    "dev:web": "pnpm --filter @milecrew/web dev",
+    "dev:mobile": "pnpm --filter @milecrew/mobile start",
+    "jobs": "tsx packages/server/src/jobs/run.ts",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm test:core && pnpm test:server",
+    "test:core": "vitest run --root packages/core",
+    "test:server": "vitest run --root packages/server",
+    "test:e2e": "pnpm --filter @milecrew/web e2e"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

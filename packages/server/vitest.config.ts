@@ -1,0 +1,2 @@
+import { defineConfig } from 'vitest/config';
+export default defineConfig({ test: { fileParallelism: false, testTimeout: 30000, hookTimeout: 60000, globalSetup: './test/global-setup.ts', env: { DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'postgres://milecrew:milecrew@localhost:5432/milecrew_test', APP_SECRET: 'test-secret-test-secret-test-secret', FAKEPAY_WEBHOOK_SECRET: 'whsec_test', MAIL_TRANSPORT: 'outbox', NODE_ENV: 'test' } } });

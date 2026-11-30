@@ -1,0 +1,13 @@
+node_modules
+.next
+dist
+.env
+.env.local
+*.log
+.expo
+apps/mobile/ios
+apps/mobile/android
+test-results
+playwright-report
+.turbo
+storage/
