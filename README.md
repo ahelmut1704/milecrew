@@ -30,7 +30,7 @@ sudo -u postgres psql -c "CREATE ROLE milecrew LOGIN SUPERUSER PASSWORD 'milecre
 Install, create databases, migrate and seed:
 
 ```bash
-pnpm setup
+pnpm bootstrap
 ```
 
 Run the website, API and consoles:

@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "pnpm install && pnpm db:setup",
+    "bootstrap": "pnpm install && pnpm db:setup",
     "db:create": "tsx scripts/db-create.mts",
     "db:migrate": "tsx packages/server/src/db/migrate.ts",
     "db:seed": "tsx packages/server/src/seed/seed.ts",
