@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { resetDb, svc, as, actorByEmail, gpsRun, challengeBySlug, NOW, uuid } from './helpers';
+import { resetDb, svc, as, actorByEmail, gpsRun, NOW, uuid } from './helpers';
 import { submitActivity, decideActivity, openAppeal, resolveAppeal, myActivities, reviewQueue } from '../src/services/activities';
 import { myEnrollments } from '../src/services/enrollments';
 import { requireRole } from '../src/services/auth';

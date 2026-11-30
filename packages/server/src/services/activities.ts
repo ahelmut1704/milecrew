@@ -38,7 +38,7 @@ export async function submitActivity(db: Db, actor: Actor, input: unknown, opts:
   const overlapping = await many<any>(db, `select id, started_at, ended_at, source from activities where user_id=$1 and status <> 'rejected' and duplicate_of is null and started_at < $3 and ended_at > $2`, [actor.userId, new Date(startedAt), new Date(endedAt)]);
   const dup = overlapping.find((o) => isLikelyDuplicate({ startedAt, endedAt }, { startedAt: o.started_at.getTime(), endedAt: o.ended_at.getTime() }));
 
-  let status: ActivityStatus = dup ? 'rejected' : initialReviewStatus({ source: a.source, startedAt, endedAt, distanceM, movingS, segments, submittedAt: now.getTime() }, flags);
+  const status: ActivityStatus = dup ? 'rejected' : initialReviewStatus({ source: a.source, startedAt, endedAt, distanceM, movingS, segments, submittedAt: now.getTime() }, flags);
   const reason = dup ? 'duplicate' : flags.length ? 'flagged_for_review' : null;
   const row = await one<any>(db, `insert into activities(user_id, client_id, source, started_at, ended_at, elapsed_s, moving_s, reported_distance_m, status, status_reason, anomaly_flags, duplicate_of, recorded_offline, device_meta, segments, note, submitted_at)
     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) on conflict (user_id, client_id) do nothing returning *`, [

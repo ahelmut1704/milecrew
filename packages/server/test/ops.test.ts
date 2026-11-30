@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { resetDb, svc, as, actorByEmail, challengeBySlug, gpsRun, NOW } from './helpers';
+import { resetDb, svc, as, actorByEmail, challengeBySlug, gpsRun } from './helpers';
 import { join } from '../src/services/enrollments';
 import { createCheckout, handleWebhook, buildSandboxEvent } from '../src/services/payments';
 import { cancelChallenge } from '../src/services/ops';

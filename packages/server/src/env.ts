@@ -12,5 +12,7 @@ export const env = {
   storageDir: e.STORAGE_DIR ?? './storage',
   traceRetentionDays: Number(e.TRACE_RETENTION_DAYS ?? 90),
   isProduction: e.NODE_ENV === 'production',
-  exposeDevTools: e.NODE_ENV !== 'production' && e.DEV_TOOLS !== 'false',
+  /** Local-only helpers (outbox code reader). Off in production unless DEV_TOOLS=true is set explicitly for local E2E. */
+  exposeDevTools: e.DEV_TOOLS === 'true' || (e.NODE_ENV !== 'production' && e.DEV_TOOLS !== 'false'),
+  sandboxPayments: e.SANDBOX_PAYMENTS === 'true' || e.NODE_ENV !== 'production',
 };

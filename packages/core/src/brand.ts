@@ -5,7 +5,6 @@
  */
 const env = (k: string): string | undefined => {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const p = (globalThis as any).process?.env;
     return p?.[`NEXT_PUBLIC_${k}`] ?? p?.[`EXPO_PUBLIC_${k}`] ?? undefined;
   } catch {

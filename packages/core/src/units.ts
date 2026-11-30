@@ -44,7 +44,7 @@ export type ParseResult = { ok: true; meters: number; value: number } | { ok: fa
  * when there is exactly one separator and no grouping is plausible (common on phone keyboards).
  */
 export function parseDistanceInput(input: string, locale: string, unit: DistanceUnit, maxMeters = 500_000): ParseResult {
-  const raw = input.trim().replace(/\s| | /g, '');
+  const raw = input.trim().replace(/[\s\u00a0\u202f]/g, '');
   if (!raw) return { ok: false, error: 'empty' };
   if (raw.startsWith('-')) return { ok: false, error: 'negative' };
   const { decimal, group } = separators(locale);

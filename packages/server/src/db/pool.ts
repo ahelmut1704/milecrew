@@ -7,7 +7,11 @@ pg.types.setTypeParser(1700, (v) => Number(v));
 
 let _pool: pg.Pool | null = null;
 export function pool(): pg.Pool {
-  if (!_pool) _pool = new pg.Pool({ connectionString: env.databaseUrl, max: Number(process.env.DB_POOL_MAX ?? 10) });
+  if (!_pool) {
+    _pool = new pg.Pool({ connectionString: env.databaseUrl, max: Number(process.env.DB_POOL_MAX ?? 10) });
+    // An idle client can be dropped by the server (restart, failover, admin termination). Log and let the pool replace it.
+    _pool.on('error', (e) => console.error('[db] idle client error:', e.message));
+  }
   return _pool;
 }
 export async function closePool() {
